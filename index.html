@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html>
+
+
+
+<head>
+  <meta charset="utf-8">
+  <title>New Art City: Virtual Art Space</title>
+
+  <link rel="stylesheet" href="./styles/main.nac.css?v=70520.07266052529">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+
+  <!-- opengraph metadata -->
+  <meta property="og:title" content="New Art City: Virtual Art Space">
+  <meta property="og:description" content="Exhibition Space for New Media Art">
+  <meta property="og:image" content="https://newart.city/img/top-show/nac-festival-grounds.jpg">  <!-- http-urls-on-this-line-allowed-in-world-export-test -->
+  
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:site_name" content="New Art City • Virtual Art Space">
+  <!-- end opengraph metadata -->
+
+  <!-- favicon metadata -->
+  <link rel="apple-touch-icon" sizes="180x180" href="./img/favicon/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="./img/favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="./img/favicon/favicon-16x16.png">
+  <link rel="manifest" href="./img/favicon/site.webmanifest">
+  <link rel="mask-icon" href="./img/favicon/safari-pinned-tab.svg" color="#5bbad5">
+  <link rel="shortcut icon" href="./img/favicon/favicon.ico">
+  <meta name="msapplication-TileColor" content="#00aba9">
+  <meta name="msapplication-config" content="./img/favicon/browserconfig.xml">
+  <meta name="theme-color" content="#ffffff">
+  <!-- end favicon metadata -->
+
+  
+
+  
+
+</head>
+<body class='world-index'>
+
+  <div class="world-index-main-column">
+
+    <div class="world-index-header">
+      <a class="logo-container" aria-label="New Art City logo" href="https://newart.city"> <!-- http-urls-on-this-line-allowed-in-world-export-test -->
+  <div class="double">
+    <span class='logo-text'>New<br>Art<br>City</span>
+    <div class="logo"></div>
+  </div>
+  <span class="subtitle">Virtual Art Space</span>
+</a>
+
+
+
+
+
+  <script src="./js/vendor/es-module-shims/es-module-shims.js"></script>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./js/vendor/three/three.module.js",
+        "three/addons/": "./js/vendor/three/addons/"
+      }
+    }
+  </script>
+
+
+
+<script type="text/javascript">
+
+  window.dynamicImport = async (path) => {
+    // This import doesn't require an import map, so we can use the normal import
+    if (path.startsWith('.') || path.startsWith('/')) {
+      return import(path)
+    }
+    
+    // importShim will automatically pass-through to the native dynamic import or polyfill as necessary
+    // https ://www.npmjs.com/package/es-module-shims
+    return importShim(path)
+
+  }
+</script>
+
+
+<script type="module">
+  // setup
+    var camera    = null
+    var cameraFar = 150
+    var scene     = null
+    var renderer  = null
+    var cube      = null
+    var small     = false
+    
+    // Find the element that will host the canvas.
+    var canvasCtn = document.querySelector('.logo')
+    
+    // render small logo when inside dash-nav
+    if( canvasCtn.closest('.dash-nav') !== null ){
+      small = true
+      document.querySelector('.logo-container').classList.add('logo-small')
+    }
+
+    await initLogo()
+    animateLogo()
+
+
+    async function initLogo() {
+
+      // Ensure three is imported
+      const THREE = await dynamicImport(`three`)
+
+      // init scene
+
+      var width  = 80
+      var height = 80
+      
+      if( small ) width = height = 55
+
+      // Add canvas to the document element.
+      renderer = new THREE.WebGLRenderer({ 
+        alpha: true, 
+        antialias: false,
+      })
+      renderer.setSize(width, height )
+      renderer.setClearColor(0xededed, 0)
+
+      renderer.autoClear = false
+
+      canvasCtn.appendChild(renderer.domElement)
+
+      camera = new THREE.PerspectiveCamera( 75, width/height, 1, cameraFar );
+      camera.position.y = 0;
+      camera.position.x = 0;
+      camera.position.z = 0;
+
+      scene = new THREE.Scene();  
+
+      var geometry = new THREE.BoxGeometry(4,4,4)      
+      var material = new THREE.MeshNormalMaterial({wireframe:true})
+
+      cube = new THREE.Mesh( geometry, material );
+      cube.position.z = 7
+
+      scene.add(camera)
+      scene.add(cube)
+
+      camera.lookAt(cube.position)
+
+    }
+
+    function animateLogo(){
+
+      requestAnimationFrame( animateLogo )
+
+      cube.rotation.y += 0.002
+      cube.rotation.x -= 0.002
+      cube.rotation.z -= 0.002
+
+      renderer.render( scene, camera )
+
+    }
+</script>
+      <div class="world-index-archive-info">This is an archive of an exhibition originally built and exhibited on New Art City.</div>
+    </div>
+
+    <div class="world-index-show-card">
+
+      <a class='world-main-image-link' href="./show/floraverse">
+        <img src="./artworks/screenshot-floraverse-_PeV6i24.jpg" alt="Digital Botanicals">
+      </a>
+
+      <a href="./show/floraverse" class="button world-index-enter-gallery-button">Enter Gallery</a>
+
+    </div>
+
+    <div class="world-metadata">
+      <div class="world-index-show-title">Digital Botanicals</div>
+      <div class="world-index-show-credit">Crystal Beiersdorfer</div>
+      <div>Opened August 22nd, 2023</div>
+    </div>
+
+    <div class="world-description">
+            
+    </div>
+
+    <h4 class='spaces-headline'>Spaces</h4>
+
+    <div class="world-spaces">
+      
+        <a href="./show/floraverse">
+          <img src="./artworks/screenshot-floraverse-_PeV6i24.jpg" alt="🏵️🪷💠F̸loraV̸ers̶e͜ 💠🪷🏵️">
+          <span>🏵️🪷💠F̸loraV̸ers̶e͜ 💠🪷🏵️</span>
+        </a>
+      
+    </div>
+
+    <div class="archive-date">This archive was created on 04-30-2026</div>
+
+  </div>
+
+</body>
+</html>
